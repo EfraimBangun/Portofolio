@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Efraim Bangun</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+    body{
+      background:#020617;
+      color:#e2e8f0;
+      scroll-behavior:smooth;
+    }
+
+    /* NAVBAR */
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 50px;
+      background:rgba(2,6,23,0.7);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    nav h2{color:#38bdf8}
+
+    nav ul{
+      display:flex;
+      gap:20px;
+      list-style:none;
+    }
+
+    nav a{
+      color:#e2e8f0;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    nav a:hover{color:#38bdf8}
+
+    /* HEADER */
+    header{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background:radial-gradient(circle at top,#1e293b,#020617);
+    }
+
+    header img{
+      width:160px;
+      border-radius:50%;
+      border:4px solid #38bdf8;
+      margin-bottom:20px;
+      animation:float 3s ease-in-out infinite;
+    }
+
+    header h1{
+      font-size:3rem;
+      font-weight:700;
+    }
+
+    header p{
+      opacity:0.7;
+      margin-top:10px;
+    }
+
+    .btn{
+      margin-top:20px;
+      padding:10px 25px;
+      border:none;
+      background:#38bdf8;
+      color:#020617;
+      border-radius:30px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#0ea5e9;
+      transform:scale(1.05);
+    }
+
+    section{
+      padding:80px 20px;
+      max-width:1100px;
+      margin:auto;
+    }
+
+    h2{
+      text-align:center;
+      margin-bottom:40px;
+      color:#38bdf8;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:#0f172a;
+      padding:25px;
+      border-radius:15px;
+      transition:0.3s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:linear-gradient(120deg,transparent,#38bdf8,transparent);
+      top:-100%;
+      left:0;
+      transition:0.5s;
+    }
+
+    .card:hover::before{top:100%}
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.02);
+      box-shadow:0 10px 30px rgba(56,189,248,0.2);
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:#020617;
+      margin-top:50px;
+      border-top:1px solid #1e293b;
+    }
+
+    /* ANIMASI */
+    .fade{
+      opacity:0;
+      transform:translateY(40px);
+      transition:1s;
+    }
+
+    .fade.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h2>Efraim</h2>
+  <ul>
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#skills">Skill</a></li>
+    <li><a href="#project">Proyek</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HEADER -->
+<header>
+  <img src="pp.jpeg" alt="foto">
+  <h1>Efraim Bangun</h1>
+  <p>Web Developer | Mahasiswa Mikroskil</p>
+  <a href="#project"><button class="btn">Lihat Project</button></a>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="fade">
+  <h2>Tentang Saya</h2>
+  <p style="text-align:center; max-width:700px; margin:auto;">
+    Saya adalah mahasiswa yang fokus di bidang web development. Memiliki kemampuan membangun website modern dari frontend hingga database, serta terbiasa membuat sistem yang rapi, cepat, dan responsif.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="fade">
+  <h2>Keahlian</h2>
+  <div class="grid">
+    <div class="card">HTML</div>
+    <div class="card">CSS</div>
+    <div class="card">JavaScript</div>
+    <div class="card">Python</div>
+    <div class="card">Database</div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="project" class="fade">
+  <h2>Proyek</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Website UMKM (Private)</h3>
+      <p>Membangun website perusahaan UMKM lengkap dengan sistem database untuk kebutuhan operasional bisnis. Project bersifat private.</p>
+    </div>
+
+    <div class="card">
+      <h3>Website Usaha Orang Tua</h3>
+      <p>Membuat website sederhana untuk membantu promosi dan pengelolaan usaha keluarga agar lebih dikenal secara online.</p>
+    </div>
+
+    <div class="card">
+      <h3>Mini Project Website</h3>
+      <p>Mengerjakan berbagai website kecil sebagai latihan dan pengembangan skill seperti landing page, form input, dan sistem sederhana berbasis web.</p>
+    </div>
+
+    <div class="card">
+      <h3>Sertifikasi UKK RPL</h3>
+      <p>Lulus Uji Kompetensi Keahlian (UKK) Rekayasa Perangkat Lunak tingkat nasional dan mendapatkan sertifikat resmi sebagai bukti kompetensi di bidang pemrograman.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fade">
+  <h2>Kontak</h2>
+  <p style="text-align:center;">Email: efraimbangun5@gmail.com</p>
+  <p style="text-align:center;">WhatsApp: 085943238001</p>
+</section>
+
+<footer>
+  <p>© 2026 Efraim Bangun</p>
+</footer>
+
+<script>
+  const fadeEls = document.querySelectorAll('.fade');
+
+  window.addEventListener('scroll', () => {
+    fadeEls.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if(top < window.innerHeight - 100){
+        el.classList.add('show');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
